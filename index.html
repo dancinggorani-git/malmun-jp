@@ -977,8 +977,10 @@
       </div>
 
       <div class="btn-row">
+        <button id="testKeyBtn" class="btn-secondary" type="button">연결 테스트</button>
         <button id="saveSettingsBtn" class="submit-btn" type="button" style="height:42px;">저장하기</button>
       </div>
+      <div id="testKeyResult" class="field-hint" style="margin-top:8px;"></div>
 
       <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
 
@@ -1358,8 +1360,18 @@ JSON 스키마:
   "english": "Natural English translation only"
 }`;
 
-    async function fetchGeminiTranslation(koreanText) {
-      const models = ["gemini-2.5-flash", "gemini-flash-latest"];
+    function cleanApiKey(raw) {
+      return String(raw || "").replace(/\s+/g, "");
+    }
+
+    async function fetchGeminiTranslation(koreanText, keyOverride) {
+      const apiKey = cleanApiKey(keyOverride ?? state.apiKey);
+      const models = [
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash",
+        "gemini-3.6-flash",
+        "gemini-flash-latest"
+      ];
       let lastError = null;
 
       for (const model of models) {
@@ -1370,13 +1382,12 @@ JSON 스키마:
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
-                "x-goog-api-key": state.apiKey.trim()
+                "x-goog-api-key": apiKey
               },
               body: JSON.stringify({
-                contents: [{ parts: [{ text: TRANSLATION_PROMPT(koreanText) }] }],
+                contents: [{ role: "user", parts: [{ text: TRANSLATION_PROMPT(koreanText) }] }],
                 generationConfig: {
-                  responseMimeType: "application/json",
-                  temperature: 0.4
+                  responseMimeType: "application/json"
                 }
               })
             }
@@ -1385,11 +1396,14 @@ JSON 스키마:
           if (!res.ok) {
             const errJson = await res.json().catch(() => ({}));
             const msg = errJson?.error?.message || `HTTP ${res.status}`;
-            if (res.status === 404) {
-              lastError = new Error(msg);
-              continue;
+            const err = new Error(msg);
+            err.status = res.status;
+            // Stop immediately on auth or depleted prepay credit errors (same across all models)
+            if (res.status === 401 || res.status === 402 || res.status === 403 || /prepayment credits/i.test(msg)) {
+              throw err;
             }
-            throw new Error(msg);
+            lastError = err;
+            continue;
           }
 
           const data = await res.json();
@@ -1400,7 +1414,9 @@ JSON 스키마:
           return parsed;
         } catch (err) {
           lastError = err;
-          if (!String(err.message).includes("404")) break;
+          if (err.status === 401 || err.status === 402 || err.status === 403 || /prepayment credits/i.test(String(err.message))) {
+            break;
+          }
         }
       }
       throw lastError || new Error("번역 요청에 실패했습니다.");
@@ -1416,7 +1432,7 @@ JSON 스키마:
 
       errorBox.classList.add("hidden");
 
-      if (!state.apiKey.trim()) {
+      if (!cleanApiKey(state.apiKey)) {
         const match = DEMO_SAMPLES.find(
           (s) => s.koreanInput === text || s.koreanInput.includes(text) || text.includes(s.koreanInput)
         );
@@ -1440,7 +1456,10 @@ JSON 스키마:
       } catch (err) {
         const msg = String(err.message || err);
         let friendly = `번역 중 오류가 발생했어요: ${escapeHtml(msg)}`;
-        if (msg.includes("API_KEY_INVALID") || msg.includes("401") || msg.includes("403")) {
+        if (/prepayment credits/i.test(msg) || err.status === 402) {
+          friendly = `<strong>결제 프로젝트의 선불 크레딧이 0원이라 막혔어요!</strong><br/>` +
+            `무료로 쓰려면 <a href="https://aistudio.google.com/projects" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;font-weight:700;">AI Studio 프로젝트</a>에서 <strong>결제가 연결되지 않은 새 무료(Free) 프로젝트</strong>를 만들고, 그 프로젝트의 새 API 키를 ⚙️ 설정에 넣어주세요!`;
+        } else if (msg.includes("API_KEY_INVALID") || err.status === 401 || err.status === 403) {
           friendly = "Gemini API 키가 올바르지 않거나 권한이 없습니다. ⚙️ 설정에서 키를 다시 확인해 주세요.";
         } else if (msg.includes("Failed to fetch")) {
           friendly = "네트워크 연결에 실패했습니다. 인터넷 상태를 확인해 주세요.";
@@ -1611,14 +1630,25 @@ JSON 스키마:
       return bytes;
     }
 
-    function buildTtsPrompt(text, mode) {
+    function getTtsStyle(mode) {
       if (mode === "ja-polite") {
-        return `Speak in natural, warm, polite conversational Tokyo Japanese (like a friendly native speaker, not robotic). Read only the exact text below aloud:\n${text}`;
+        return "warm, polite, natural conversational Tokyo Japanese, friendly native speaker";
       }
       if (mode === "ja-casual") {
-        return `Speak in relaxed, lively, natural casual Tokyo Japanese like a friendly 20-something talking to a close friend. Read only the exact text below aloud:\n${text}`;
+        return "relaxed, lively, natural casual Tokyo Japanese like a friendly 20-something talking to a close friend";
       }
-      return `Speak in natural, clear, conversational American English (relaxed and human, not robotic). Read only the exact text below aloud:\n${text}`;
+      return "natural, clear, relaxed conversational American English";
+    }
+
+    function decodeAudioPartToBlob(base64Data, mimeType) {
+      const mime = mimeType || "audio/wav";
+      const bytes = base64ToUint8Array(base64Data);
+      if (/wav|mpeg|mp3|ogg|webm/i.test(mime)) {
+        return new Blob([bytes], { type: mime });
+      }
+      const rateMatch = mime.match(/rate=(\d+)/i);
+      const rate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+      return pcm16ToWavBlob(bytes, rate, 1);
     }
 
     async function synthesizeGeminiTts(text, mode) {
@@ -1627,28 +1657,38 @@ JSON 스키마:
         return state.audioCache.get(cacheKey);
       }
 
-      const ttsModels = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"];
+      const apiKey = cleanApiKey(state.apiKey);
+      const style = getTtsStyle(mode);
       let lastError = null;
 
-      for (const model of ttsModels) {
+      // 1. Official Gemini 3.8 TTS via v1beta Interactions API (returns ready-to-play WAV)
+      const v38Models = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"];
+      for (const model of v38Models) {
         try {
           const res = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+            "https://generativelanguage.googleapis.com/v1beta/interactions",
             {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
-                "x-goog-api-key": state.apiKey.trim()
+                "x-goog-api-key": apiKey
               },
               body: JSON.stringify({
-                contents: [{ parts: [{ text: buildTtsPrompt(text, mode) }] }],
-                generationConfig: {
-                  responseModalities: ["AUDIO"],
-                  speechConfig: {
-                    voiceConfig: {
-                      prebuiltVoiceConfig: { voiceName: state.voice }
-                    }
-                  }
+                model,
+                input: [{
+                  type: "user_input",
+                  content: [{
+                    type: "text",
+                    text,
+                    annotations: [{
+                      type: "speech_metadata",
+                      style
+                    }]
+                  }]
+                }],
+                response_format: { type: "audio" },
+                generation_config: {
+                  speech_config: [{ voice: state.voice }]
                 }
               })
             }
@@ -1658,37 +1698,76 @@ JSON 스키마:
             const errJson = await res.json().catch(() => ({}));
             const msg = errJson?.error?.message || `HTTP ${res.status}`;
             lastError = new Error(msg);
-            if (res.status === 404 || res.status === 400) continue;
-            throw lastError;
+            if (res.status === 401 || res.status === 402 || res.status === 403) throw lastError;
+            continue;
           }
 
           const data = await res.json();
-          const parts = data?.candidates?.[0]?.content?.parts || [];
-          const audioPart = parts.find((p) => p.inlineData?.data);
-          if (!audioPart) {
+          const steps = Array.isArray(data?.steps) ? data.steps : [];
+          let audioBlock = null;
+          for (const step of steps) {
+            if (step?.type === "model_output" && Array.isArray(step.content)) {
+              for (const item of step.content) {
+                if (item?.type === "audio" && item?.data) audioBlock = item;
+              }
+            }
+          }
+          if (!audioBlock && data?.output_audio?.data) {
+            audioBlock = data.output_audio;
+          }
+          if (!audioBlock?.data) {
             lastError = new Error("오디오 응답이 비어 있습니다.");
             continue;
           }
 
-          const mime = audioPart.inlineData.mimeType || "audio/L16;codec=pcm;rate=24000";
-          const bytes = base64ToUint8Array(audioPart.inlineData.data);
-          let blob;
-          if (/wav|mpeg|mp3|ogg|webm/i.test(mime)) {
-            blob = new Blob([bytes], { type: mime });
-          } else {
-            const rateMatch = mime.match(/rate=(\d+)/i);
-            const rate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
-            blob = pcm16ToWavBlob(bytes, rate, 1);
-          }
-
+          const blob = decodeAudioPartToBlob(audioBlock.data, audioBlock.mime_type || "audio/wav");
           const url = URL.createObjectURL(blob);
           const entry = { url, blob };
           state.audioCache.set(cacheKey, entry);
           return entry;
         } catch (err) {
           lastError = err;
+          if (/prepayment credits/i.test(String(err.message))) break;
         }
       }
+
+      // 2. Fallback: generateContent TTS preview model
+      try {
+        const res = await fetch(
+          "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-tts-preview:generateContent",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": apiKey
+            },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `Speak in ${style}. Read only:\n${text}` }] }],
+              generationConfig: {
+                responseModalities: ["AUDIO"],
+                speechConfig: {
+                  voiceConfig: { prebuiltVoiceConfig: { voiceName: state.voice } }
+                }
+              }
+            })
+          }
+        );
+        if (res.ok) {
+          const data = await res.json();
+          const parts = data?.candidates?.[0]?.content?.parts || [];
+          const audioPart = parts.find((p) => p.inlineData?.data);
+          if (audioPart) {
+            const blob = decodeAudioPartToBlob(audioPart.inlineData.data, audioPart.inlineData.mimeType || "audio/L16;codec=pcm;rate=24000");
+            const url = URL.createObjectURL(blob);
+            const entry = { url, blob };
+            state.audioCache.set(cacheKey, entry);
+            return entry;
+          }
+        }
+      } catch (err) {
+        lastError = err;
+      }
+
       throw lastError || new Error("AI 음성 생성에 실패했습니다.");
     }
 
@@ -1993,6 +2072,7 @@ JSON 스키마:
       $("apiKeyInput").value = state.apiKey;
       $("voiceSelect").value = state.voice;
       $("themeSelect").value = state.theme;
+      $("testKeyResult").textContent = "";
       openModal("settingsModal");
     });
 
@@ -2000,11 +2080,58 @@ JSON 스키마:
       $("apiKeyInput").value = state.apiKey;
       $("voiceSelect").value = state.voice;
       $("themeSelect").value = state.theme;
+      $("testKeyResult").textContent = "";
       openModal("settingsModal");
     });
 
+    $("testKeyBtn").addEventListener("click", async () => {
+      const key = cleanApiKey($("apiKeyInput").value);
+      const out = $("testKeyResult");
+      if (!key) {
+        out.style.color = "var(--danger)";
+        out.textContent = "먼저 Gemini API 키를 입력해 주세요.";
+        return;
+      }
+      out.style.color = "var(--text-muted)";
+      out.textContent = "연결 확인 중...";
+      $("testKeyBtn").disabled = true;
+      try {
+        const res = await fetch(
+          "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": key
+            },
+            body: JSON.stringify({
+              contents: [{ role: "user", parts: [{ text: "ping" }] }]
+            })
+          }
+        );
+        if (res.ok) {
+          out.style.color = "var(--success)";
+          out.textContent = "✅ 연결 성공! 이제 저장하기를 눌러 바로 사용하세요.";
+        } else {
+          const errJson = await res.json().catch(() => ({}));
+          const msg = errJson?.error?.message || `HTTP ${res.status}`;
+          out.style.color = "var(--danger)";
+          if (/prepayment credits/i.test(msg) || res.status === 402) {
+            out.textContent = "❌ 이 키의 프로젝트는 선불 크레딧이 0원입니다. AI Studio에서 결제 없는 새 무료(Free) 프로젝트의 키를 만들어 넣어주세요.";
+          } else {
+            out.textContent = `❌ 연결 실패: ${msg}`;
+          }
+        }
+      } catch (e) {
+        out.style.color = "var(--danger)";
+        out.textContent = `❌ 네트워크 오류: ${e.message}`;
+      } finally {
+        $("testKeyBtn").disabled = false;
+      }
+    });
+
     $("saveSettingsBtn").addEventListener("click", () => {
-      const newKey = $("apiKeyInput").value.trim();
+      const newKey = cleanApiKey($("apiKeyInput").value);
       const newVoice = $("voiceSelect").value;
       const newTheme = $("themeSelect").value;
 
