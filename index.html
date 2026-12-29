@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="말문 일본어" />
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111215" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f5bea'/%3E%3Ctext x='50' y='67' font-size='56' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'%3Eあ%3C/text%3E%3C/svg%3E" />
+  <title>말문 일본어 — 내 손안의 일본어 회화 노트</title>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-subtle: #f1efe9;
+      --border: #e5e1d8;
+      --text: #1c1b18;
+      --text-muted: #6b675e;
+      --primary: #2f5bea;
+      --primary-soft: rgba(47, 91, 234, 0.1);
+      --primary-text: #ffffff;
+      --casual: #d94f3d;
+      --casual-soft: rgba(217, 79, 61, 0.1);
+      --word: #2563eb;
+      --word-soft: rgba(37, 99, 235, 0.1);
+      --particle: #b45309;
+      --particle-soft: rgba(217, 119, 6, 0.12);
+      --adj: #be185d;
+      --adj-soft: rgba(219, 39, 119, 0.1);
+      --english: #0f766e;
+      --english-soft: rgba(15, 118, 110, 0.1);
+      --success: #15803d;
+      --danger: #dc2626;
+      --shadow: 0 2px 10px rgba(28, 27, 24, 0.05);
+      --radius: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111215;
+      --surface: #1a1c21;
+      --surface-subtle: #23262e;
+      --border: #2d313b;
+      --text: #f3f2ee;
+      --text-muted: #9ca0ab;
+      --primary: #5b82ff;
+      --primary-soft: rgba(91, 130, 255, 0.16);
+      --primary-text: #ffffff;
+      --casual: #ff7666;
+      --casual-soft: rgba(255, 118, 102, 0.16);
+      --word: #60a5fa;
+      --word-soft: rgba(96, 165, 250, 0.15);
+      --particle: #fbbf24;
+      --particle-soft: rgba(251, 191, 36, 0.15);
+      --adj: #f472b6;
+      --adj-soft: rgba(244, 114, 182, 0.15);
+      --english: #2dd4bf;
+      --english-soft: rgba(45, 212, 191, 0.15);
+      --success: #4ade80;
+      --danger: #f87171;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: calc(12px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: var(--primary-text);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 17px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(47, 91, 234, 0.25);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      display: inline-block;
+    }
+    .status-dot.live { background: var(--success); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+
+    .badge-count {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Setup Banner */
+    .notice-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--primary);
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .notice-bar strong { color: var(--text); }
+    .notice-bar .mini-cta {
+      flex-shrink: 0;
+      background: var(--primary);
+      color: var(--primary-text);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 7px 11px;
+      border-radius: 10px;
+    }
+
+    /* Input Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ko-input {
+      width: 100%;
+      min-height: 76px;
+      max-height: 160px;
+      resize: none;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      padding: 12px 14px;
+      font-size: 16px;
+      line-height: 1.45;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .ko-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+    .ko-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mic-btn {
+      height: 44px;
+      min-width: 44px;
+      padding: 0 13px;
+      border-radius: 13px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .mic-btn.listening {
+      background: var(--casual);
+      border-color: var(--casual);
+      color: #fff;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 79, 61, 0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(217, 79, 61, 0); }
+    }
+
+    .submit-btn {
+      flex: 1;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--primary);
+      color: var(--primary-text);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .submit-btn:active { transform: scale(0.98); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .chips-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chips-row::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex-shrink: 0;
+      font-size: 12.5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: all 0.12s ease;
+    }
+    .chip:hover, .chip:active {
+      color: var(--text);
+      border-color: var(--primary);
+    }
+
+    /* Speed & Result Toolbar */
+    .result-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .speed-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0 7px;
+    }
+
+    .speed-btn {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 9px;
+      color: var(--text-muted);
+      transition: all 0.12s ease;
+    }
+    .speed-btn.active {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .fav-btn {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-muted);
+    }
+    .fav-btn.saved {
+      color: #d97706;
+      border-color: rgba(217, 119, 6, 0.45);
+      background: rgba(217, 119, 6, 0.08);
+    }
+
+    /* Translation Cards */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .pill.polite { background: var(--primary-soft); color: var(--primary); }
+    .pill.casual { background: var(--casual-soft); color: var(--casual); }
+    .pill.english { background: var(--english-soft); color: var(--english); }
+    .pill.neutral { background: var(--surface-subtle); color: var(--text-muted); }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .copy-btn {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .play-btn {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .play-btn:active { transform: scale(0.96); }
+    .play-btn.casual { background: var(--casual-soft); color: var(--casual); }
+    .play-btn.english { background: var(--english-soft); color: var(--english); }
+    .play-btn.playing { background: var(--primary); color: #fff; }
+    .play-btn.casual.playing { background: var(--casual); color: #fff; }
+    .play-btn.english.playing { background: var(--english); color: #fff; }
+    .play-btn.compact {
+      height: 32px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .jp-main {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      margin: 0 0 6px;
+    }
+
+    .jp-kana {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+
+    .ko-pron {
+      display: inline-block;
+      background: var(--surface-subtle);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+      width: 100%;
+    }
+    .ko-pron-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 6px;
+    }
+
+    .vibe-note {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Breakdown */
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 11px;
+      scrollbar-width: none;
+    }
+    .filter-tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex-shrink: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      border: 1px solid transparent;
+    }
+    .tab-btn.active {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .bd-item {
+      background: var(--surface-subtle);
+      border-radius: 13px;
+      padding: 11px 12px;
+    }
+
+    .bd-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+
+    .pos-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .pos-tag.word { background: var(--word-soft); color: var(--word); }
+    .pos-tag.particle { background: var(--particle-soft); color: var(--particle); }
+    .pos-tag.adj { background: var(--adj-soft); color: var(--adj); }
+
+    .bd-jp { font-size: 16px; font-weight: 800; }
+    .bd-reading { font-size: 12.5px; color: var(--text-muted); }
+    .bd-meaning { font-size: 14px; font-weight: 700; margin: 2px 0; }
+    .bd-detail { font-size: 12.5px; color: var(--text-muted); margin: 0; line-height: 1.5; }
+
+    /* Tenses */
+    .tense-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tense-tab {
+      padding: 9px 6px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .tense-tab.active {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .tense-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tense-row {
+      background: var(--surface-subtle);
+      border-radius: 13px;
+      padding: 11px 12px;
+    }
+
+    .tense-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .tense-jp { font-size: 16.5px; font-weight: 800; margin: 0 0 3px; }
+    .tense-pron { font-size: 13.5px; color: var(--text-muted); margin: 0; font-weight: 600; }
+
+    /* English Card */
+    .en-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .en-text-wrap { min-width: 0; flex: 1; }
+    .en-sentence {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 5px 0 0;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    /* Loading & Error */
+    .loading-card {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+    }
+    .spinner {
+      width: 26px;
+      height: 26px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      margin: 0 auto 10px;
+    }
+    .spinner-sm {
+      width: 14px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .error-banner {
+      background: rgba(220, 38, 38, 0.1);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      color: var(--danger);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal / Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-head h2 { margin: 0; font-size: 17px; font-weight: 800; }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .field input, .field select {
+      width: 100%;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      padding: 0 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+    .field-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+    .field-hint a { color: var(--primary); font-weight: 700; text-decoration: none; }
+
+    .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+    .btn-secondary {
+      flex: 1;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    /* History / Bookmarks List */
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      background: var(--surface-subtle);
+      border-radius: 13px;
+      margin-bottom: 8px;
+    }
+    .history-main { min-width: 0; flex: 1; text-align: left; }
+    .history-ko {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .history-jp {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .del-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">あ</div>
+        <div class="brand-text">
+          <h1>말문 일본어</h1>
+          <div class="brand-sub">
+            <span id="apiStatusDot" class="status-dot"></span>
+            <span id="apiStatusText">체험 모드 (샘플 5개)</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="openHistoryBtn" class="icon-btn" title="복습장 및 기록">
+          <span>★</span>
+          <span>복습장</span>
+          <span id="savedCount" class="badge-count">0</span>
+        </button>
+        <button id="openSettingsBtn" class="icon-btn" title="설정">⚙️</button>
+      </div>
+    </header>
+
+    <div id="setupNotice" class="notice-bar">
+      <div>
+        <strong>내 기기 전용 모드</strong> — 무료 Gemini API 키만 넣으면 아무 한국어나 실시간 번역 + 자연스러운 AI 발음이 켜져요.
+      </div>
+      <button id="noticeSettingsBtn" class="mini-cta">키 입력</button>
+    </div>
+
+    <section class="card input-wrap">
+      <textarea
+        id="koreanInput"
+        class="ko-input"
+        placeholder="지금 말하고 싶은 한국어를 편하게 쓰거나 말해보세요&#10;예) 오늘 좀 피곤해서 일찍 집에 갈래"
+        rows="2"
+      ></textarea>
+
+      <div class="input-controls">
+        <button id="micBtn" class="mic-btn" type="button" title="음성으로 입력">
+          <span id="micIcon">🎤</span>
+          <span id="micText">말하기</span>
+        </button>
+        <button id="translateBtn" class="submit-btn" type="button">
+          <span>일본어로 바꾸기</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <div class="chips-row" id="sampleChips"></div>
+    </section>
+
+    <div id="errorBox" class="error-banner hidden"></div>
+
+    <div id="loadingBox" class="card loading-card hidden">
+      <div class="spinner"></div>
+      <div style="font-weight:700; color:var(--text); margin-bottom:3px;">자연스러운 일본어로 정리하고 있어요...</div>
+      <div style="font-size:12.5px;">존칭어 · 친한 반말 · 단어/조사/형용사 · 시제 · 영어까지 한 번에!</div>
+    </div>
+
+    <main id="resultArea" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="result-toolbar">
+        <div class="speed-group" role="group" aria-label="음성 재생 속도">
+          <span class="speed-label">발음 속도</span>
+          <button class="speed-btn" data-speed="0.75">0.75x</button>
+          <button class="speed-btn active" data-speed="1">1.0x</button>
+          <button class="speed-btn" data-speed="1.15">1.15x</button>
+        </div>
+        <button id="favToggleBtn" class="fav-btn" type="button">
+          <span id="favStar">☆</span>
+          <span id="favLabel">복습장에 저장</span>
+        </button>
+      </div>
+
+      <section class="card">
+        <div class="section-head">
+          <span class="pill polite">기본 존칭어 (정중체)</span>
+          <div class="card-actions">
+            <button class="copy-btn" data-copy="polite">복사</button>
+            <button class="play-btn" id="playPoliteBtn" type="button">
+              <span>🔊</span><span>듣기</span>
+            </button>
+          </div>
+        </div>
+        <p id="politeJp" class="jp-main"></p>
+        <p id="politeKana" class="jp-kana"></p>
+        <div class="ko-pron"><span class="ko-pron-label">발음</span><span id="politeKoPron"></span></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <span class="pill casual">요즘 친한 사이 반말</span>
+          <div class="card-actions">
+            <button class="copy-btn" data-copy="casual">복사</button>
+            <button class="play-btn casual" id="playCasualBtn" type="button">
+              <span>🔊</span><span>듣기</span>
+            </button>
+          </div>
+        </div>
+        <p id="casualJp" class="jp-main"></p>
+        <p id="casualKana" class="jp-kana"></p>
+        <div class="ko-pron"><span class="ko-pron-label">발음</span><span id="casualKoPron"></span></div>
+        <div id="casualVibe" class="vibe-note"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <span class="pill neutral">단어 · 조사 · 형용사 풀이</span>
+        </div>
+        <div class="filter-tabs" id="breakdownTabs">
+          <button class="tab-btn active" data-filter="all">전체</button>
+          <button class="tab-btn" data-filter="단어">단어</button>
+          <button class="tab-btn" data-filter="조사">조사</button>
+          <button class="tab-btn" data-filter="형용사">형용사</button>
+        </div>
+        <div id="breakdownList" class="breakdown-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <span class="pill neutral">과거 · 미래 · 부정문</span>
+        </div>
+        <div class="tense-tabs" id="tenseTabs">
+          <button class="tense-tab active" data-tense="past">과거</button>
+          <button class="tense-tab" data-tense="future">미래 · 예정</button>
+          <button class="tense-tab" data-tense="negative">부정문</button>
+        </div>
+        <div class="tense-box" id="tenseContent"></div>
+      </section>
+
+      <section class="card en-card">
+        <div class="en-text-wrap">
+          <span class="pill english">English</span>
+          <p id="englishText" class="en-sentence"></p>
+        </div>
+        <button class="play-btn english" id="playEnglishBtn" type="button" style="flex-shrink:0;">
+          <span>🔊</span><span>발음</span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- Shared audio player for reliable iOS Safari playback -->
+  <audio id="ttsPlayer" playsinline preload="auto" class="hidden"></audio>
+
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="설정">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>개인 설정</h2>
+        <button class="close-btn" data-close="settingsModal">×</button>
+      </div>
+
+      <div class="field">
+        <label for="apiKeyInput">Gemini API 키 (내 폰 브라우저에만 저장)</label>
+        <input id="apiKeyInput" type="password" placeholder="AIza..." autocomplete="off" />
+        <div class="field-hint">
+          무료 API 키 발급: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio (aistudio.google.com/apikey)</a><br />
+          키는 외부 서버로 전송되지 않고 본인 기기 브라우저에만 안전하게 저장됩니다.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="voiceSelect">AI 발음 목소리</label>
+        <select id="voiceSelect">
+          <option value="Kore">Kore — 또렷하고 자연스러운 여성 톤 (추천)</option>
+          <option value="Leda">Leda — 젊고 친근한 20대 여성 톤</option>
+          <option value="Aoede">Aoede — 부드럽고 따뜻한 여성 톤</option>
+          <option value="Puck">Puck — 경쾌하고 편한 남성 톤</option>
+          <option value="Zephyr">Zephyr — 차분하고 부드러운 톤</option>
+          <option value="Fenrir">Fenrir — 낮고 안정감 있는 남성 톤</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="themeSelect">화면 테마</label>
+        <select id="themeSelect">
+          <option value="auto">시스템 설정 따르기</option>
+          <option value="light">라이트 모드</option>
+          <option value="dark">다크 모드</option>
+        </select>
+      </div>
+
+      <div class="btn-row">
+        <button id="saveSettingsBtn" class="submit-btn" type="button" style="height:42px;">저장하기</button>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+
+      <div class="field" style="margin-bottom:4px;">
+        <label>내 복습장 백업</label>
+        <div class="btn-row" style="margin-top:4px;">
+          <button id="exportDataBtn" class="btn-secondary" type="button">백업 파일 저장</button>
+          <button id="importDataBtn" class="btn-secondary" type="button">백업 불러오기</button>
+          <input id="importFileInput" type="file" accept="application/json" class="hidden" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="historyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="복습장 및 기록">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>내 복습장 · 최근 기록</h2>
+        <button class="close-btn" data-close="historyModal">×</button>
+      </div>
+
+      <div class="tense-tabs" style="grid-template-columns:1fr 1fr; margin-bottom:12px;">
+        <button class="tense-tab active" data-htab="bookmarks">★ 복습장</button>
+        <button class="tense-tab" data-htab="history">최근 기록</button>
+      </div>
+
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DEMO_SAMPLES = [
+      {
+        koreanInput: "오늘 좀 피곤해서 일찍 집에 갈래",
+        polite: {
+          jp: "今日はちょっと疲れたので、早めに帰ります。",
+          kana: "きょうは ちょっと つかれたので、はやめに かえります。",
+          koPron: "쿄-와 춋또 츠카레따노데, 하야메니 카에리마스."
+        },
+        casual: {
+          jp: "今日ちょっと疲れたから、早めに帰るわ。",
+          kana: "きょう ちょっと つかれたから、はやめに かえるわ。",
+          koPron: "쿄- 춋또 츠카레따까라, 하야메니 카에루와.",
+          vibeNote: "친한 친구나 동기에게 편하게 '나 먼저 갈게~' 하는 자연스러운 말투"
+        },
+        breakdown: [
+          { type: "단어", jp: "疲れる", kana: "つかれる", koPron: "츠카레루", meaning: "피곤하다, 지치다", detail: "과거형 疲れた(츠카레따)를 써서 지금 피곤한 상태임을 자연스럽게 나타냅니다." },
+          { type: "조사", jp: "ので / から", kana: "ので / から", koPron: "노데 / 까라", meaning: "~해서, ~하니까 (이유)", detail: "정중체에서는 부드러운 ので를, 친한 반말에서는 편한 から를 자주 씁니다." },
+          { type: "형용사", jp: "早い (→ 早めに)", kana: "はやい (はやめに)", koPron: "하야이 (하야메니)", meaning: "이르다 (→ 좀 일찍)", detail: "い형용사 早い에 めに를 붙이면 '조금 일찍, 일찌감치'라는 회화 필수 표현이 됩니다." },
+          { type: "단어", jp: "帰る", kana: "かえる", koPron: "카에루", meaning: "집에 가다, 돌아가다", detail: "'집에 가다'는 家に行く보다 帰る 한 단어로 말하는 게 훨씬 자연스럽습니다." }
+        ],
+        tenses: {
+          past: {
+            politeJp: "昨日はちょっと疲れたので、早めに帰りました。",
+            politeKoPron: "키노-와 춋또 츠카레따노데, 하야메니 카에리마시따.",
+            casualJp: "ちょっと疲れたから、早めに帰ったよ。",
+            casualKoPron: "춋또 츠카레따까라, 하야메니 카엣따요."
+          },
+          future: {
+            politeJp: "今日は疲れたら、早めに帰るつもりです。",
+            politeKoPron: "쿄-와 츠카레따라, 하야메니 카에루 츠모리데스.",
+            casualJp: "疲れたら早めに帰ろうと思ってる。",
+            casualKoPron: "츠카레따라 하야메니 카에로-또 오못떼루."
+          },
+          negative: {
+            politeJp: "今日はあまり疲れていないので、まだ帰りません。",
+            politeKoPron: "쿄-와 아마리 츠카레떼이나이노데, 마다 카에리마센.",
+            casualJp: "今日はあんま疲れてないから、まだ帰らないよ。",
+            casualKoPron: "쿄-와 암마 츠카레떼나이까라, 마다 카에라나이요."
+          }
+        },
+        english: "I'm a bit tired today, so I'm going to head home early."
+      },
+      {
+        koreanInput: "이거 진짜 맛있다! 어디서 샀어?",
+        polite: {
+          jp: "これ、すごく美味しいですね！どこで買いましたか？",
+          kana: "これ、すごく おいしいですね！どこで かいましたか？",
+          koPron: "코레, 스고꾸 오이시-데스네! 도꼬데 카이마시따까?"
+        },
+        casual: {
+          jp: "これめっちゃうまい！どこで買ったの？",
+          kana: "これ めっちゃ うまい！どこで かったの？",
+          koPron: "코레 멧챠 우마이! 도꼬데 캇따노?",
+          vibeNote: "요즘 일본 젊은이들이 진짜 맛있을 때 가장 많이 쓰는 'めっちゃうまい(짱 맛있다)' 표현"
+        },
+        breakdown: [
+          { type: "형용사", jp: "美味しい / うまい", kana: "おいしい / うまい", koPron: "오이시- / 우마이", meaning: "맛있다", detail: "둘 다 い형용사입니다. 美味しい는 무난한 정중·일상 표현, うまい는 친한 사이에서 '꿀맛' 느낌으로 씁니다." },
+          { type: "단어", jp: "めっちゃ", kana: "めっちゃ", koPron: "멧챠", meaning: "진짜, 엄청, 완전", detail: "젊은 층 일상 회화에서 すごく(매우) 대신 가장 많이 쓰는 강조 부사입니다." },
+          { type: "조사", jp: "で", kana: "で", koPron: "데", meaning: "~에서 (동작의 장소)", detail: "'사다(買う)' 같은 동작이 일어난 장소를 말할 때 どこ에 で를 붙입니다." },
+          { type: "조사", jp: "の (의문)", kana: "の", koPron: "노", meaning: "~한 거야? (부드러운 질문)", detail: "반말 질문에서 買ったか? 대신 買ったの?를 쓰면 훨씬 부드럽고 자연스럽습니다." }
+        ],
+        tenses: {
+          past: {
+            politeJp: "あれ、すごく美味しかったです！どこで買ったんですか？",
+            politeKoPron: "아레, 스고꾸 오이시깟따데스! 도꼬데 캇딴데스까?",
+            casualJp: "あれめっちゃうまかった！どこで買ったの？",
+            casualKoPron: "아레 멧챠 우마깟따! 도꼬데 캇따노?"
+          },
+          future: {
+            politeJp: "すごく美味しそうなので、今度買ってみます。",
+            politeKoPron: "스고꾸 오이시소-나노데, 콘도 캇떼미마스.",
+            casualJp: "めっちゃうまそうだから、今度買ってみるわ。",
+            casualKoPron: "멧챠 우마소-다까라, 콘도 캇떼미루와."
+          },
+          negative: {
+            politeJp: "あまり美味しくなかったので、買いませんでした。",
+            politeKoPron: "아마리 오이시꾸나깟따노데, 카이마센데시따.",
+            casualJp: "あんま美味しくなかったから、買わなかったよ。",
+            casualKoPron: "암마 오이시꾸나깟따까라, 카와나깟따요."
+          }
+        },
+        english: "This is so good! Where did you buy it?"
+      },
+      {
+        koreanInput: "주말에 시간 되면 같이 커피 마실래요?",
+        polite: {
+          jp: "週末にお時間があれば、一緒にコーヒーでも飲みませんか？",
+          kana: "しゅうまつに おじかんが あれば、いっしょに コーヒーでも のみませんか？",
+          koPron: "슈-마츠니 오지칸가 아레바, 잇쇼니 코-히-데모 노미마센까?"
+        },
+        casual: {
+          jp: "週末ヒマだったら、一緒にコーヒー飲まない？",
+          kana: "しゅうまつ ヒマだったら、いっしょに コーヒー のまない？",
+          koPron: "슈-마츠 히마닷따라, 잇쇼니 코-히- 노마나이?",
+          vibeNote: "'ヒマだったら(시간 나면)' + '~ない?(~할래?)' 조합은 친구 약속 잡을 때 최빈출!"
+        },
+        breakdown: [
+          { type: "단어", jp: "週末", kana: "しゅうまつ", koPron: "슈-마츠", meaning: "주말", detail: "명사. 시간 뒤에 조사 に를 붙여 '주말에'가 됩니다. 반말에서는 に를 생략하기도 합니다." },
+          { type: "형용사", jp: "暇 (ヒマ)", kana: "ひま", koPron: "히마", meaning: "한가하다, 시간 있다", detail: "な형용사입니다. 친한 사이에서는 ヒマ?라고 편하게 묻습니다." },
+          { type: "조사", jp: "でも", kana: "でも", koPron: "데모", meaning: "~라도 (가볍게 제안)", detail: "コーヒーでも라고 하면 '커피라도 한잔'처럼 상대에게 부담을 덜어줍니다." },
+          { type: "단어", jp: "飲みませんか", kana: "のみませんか", koPron: "노미마센까", meaning: "마시지 않을래요?", detail: "권유할 때 쓰는 부정 의문 표현으로, 반말에서는 飲まない?(노마나이?)로 줄입니다." }
+        ],
+        tenses: {
+          past: {
+            politeJp: "週末に一緒にコーヒーを飲みました。",
+            politeKoPron: "슈-마츠니 잇쇼니 코-히-오 노미마시따.",
+            casualJp: "週末、一緒にコーヒー飲んだよ。",
+            casualKoPron: "슈-마츠, 잇쇼니 코-히- 논다요."
+          },
+          future: {
+            politeJp: "週末に一緒にコーヒーを飲む予定です。",
+            politeKoPron: "슈-마츠니 잇쇼니 코-히-오 노무 요테-데스.",
+            casualJp: "週末、一緒にコーヒー飲みに行くつもり。",
+            casualKoPron: "슈-마츠, 잇쇼니 코-히- 노미니 이꾸 츠모리."
+          },
+          negative: {
+            politeJp: "週末は時間がないので、ちょっと難しそうです。",
+            politeKoPron: "슈-마츠와 지칸가 나이노데, 춋또 무즈까시소-데스.",
+            casualJp: "週末はちょっと予定あるから無理かも。",
+            casualKoPron: "슈-마츠와 춋또 요테- 아루까라 무리까모."
+          }
+        },
+        english: "If you're free this weekend, would you like to grab coffee together?"
+      },
+      {
+        koreanInput: "죄송한데 지금 좀 바빠서 나중에 연락드릴게요",
+        polite: {
+          jp: "すみません、今ちょっと忙しいので、また後で連絡しますね。",
+          kana: "すみません、いま ちょっと いそがしいので、また あとで れんらくしますね。",
+          koPron: "스미마센, 이마 춋또 이소가시-노데, 마따 아또데 렌라꾸시마스네."
+        },
+        casual: {
+          jp: "ごめん、今バタバタしてて、あとで連絡するね！",
+          kana: "ごめん、いま バタバタしてて、あとで れんらくするね！",
+          koPron: "고멘, 이마 바따바따시떼떼, 아또데 렌라꾸스루네!",
+          vibeNote: "바쁘다고 할 때 忙しい 대신 'バタバタしてる(정신없이 바쁘다)'를 쓰면 원어민 느낌이 확 살아요."
+        },
+        breakdown: [
+          { type: "형용사", jp: "忙しい", kana: "いそがしい", koPron: "이소가시-", meaning: "바쁘다", detail: "い형용사입니다. 앞에 ちょっと(좀)를 붙이면 거절이나 양해 표현이 훨씬 부드러워집니다." },
+          { type: "단어", jp: "バタバタする", kana: "ばたばたする", koPron: "바따바따스루", meaning: "정신없이 분주하다", detail: "일상 회화에서 '지금 엄청 정신없어'라고 할 때 정말 자주 쓰는 의태어 동사입니다." },
+          { type: "조사", jp: "で (後で)", kana: "で", koPron: "데", meaning: "~에 (시점)", detail: "後で(아또데)는 '나중에, 이따가'라는 뜻으로 통째로 외우면 편합니다." },
+          { type: "조사", jp: "ね", kana: "ね", koPron: "네", meaning: "~할게요 (부드러운 마무리)", detail: "문장 끝에 ね를 붙이면 상대를 배려하는 따뜻한 어감이 됩니다." }
+        ],
+        tenses: {
+          past: {
+            politeJp: "さっきは忙しくて、連絡できませんでした。",
+            politeKoPron: "삭끼와 이소가시꾸떼, 렌라꾸 데끼마센데시따.",
+            casualJp: "さっきバタバタしてて、連絡できなかった。",
+            casualKoPron: "삭끼 바따바따시떼떼, 렌라꾸 데끼나깟따."
+          },
+          future: {
+            politeJp: "落ち着いたら、すぐにご連絡いたします。",
+            politeKoPron: "오치츠이따라, 스구니 고렌라꾸 이따시마스.",
+            casualJp: "落ち着いたらすぐ連絡するわ。",
+            casualKoPron: "오치츠이따라 스구 렌라꾸스루와."
+          },
+          negative: {
+            politeJp: "今は忙しくないので、いつでも連絡してください。",
+            politeKoPron: "이마와 이소가시꾸나이노데, 이츠데모 렌라꾸시떼 구다사이.",
+            casualJp: "今ヒマだから、いつでも連絡していいよ。",
+            casualKoPron: "이마 히마다까라, 이츠데모 렌라꾸시떼 이-요."
+          }
+        },
+        english: "Sorry, I'm a bit busy right now, so I'll get back to you later."
+      },
+      {
+        koreanInput: "요즘 날씨가 너무 추워서 밖에 나가기 싫어",
+        polite: {
+          jp: "最近すごく寒いので、外に出たくないです。",
+          kana: "さいきん すごく さむいので、そとに でたくないです。",
+          koPron: "사이낀 스고꾸 사무이노데, 소또니 데따꾸나이데스."
+        },
+        casual: {
+          jp: "最近マジ寒すぎて、外出たくないわ。",
+          kana: "さいきん マジ さむすぎて、そと でたくないわ。",
+          koPron: "사이낀 마지 사무스기떼, 소또 데따꾸나이와.",
+          vibeNote: "'マジ〜すぎる(진짜 너무 ~해)'는 요즘 젊은이 회화에서 가장 흔한 과장 표현!"
+        },
+        breakdown: [
+          { type: "형용사", jp: "寒い (→ 寒すぎる)", kana: "さむい (さむすぎる)", koPron: "사무이 (사무스기루)", meaning: "춥다 (→ 너무 춥다)", detail: "い형용사 어간 寒에 すぎる를 붙이면 '지나치게 춥다(너무 춥다)'가 됩니다." },
+          { type: "단어", jp: "マジ", kana: "まじ", koPron: "마지", meaning: "진짜, 레알", detail: "반말 구어체에서 本当に(혼또니) 대신 짧게 쓰는 젊은 층 표현입니다." },
+          { type: "조사", jp: "に", kana: "に", koPron: "니", meaning: "~에, ~으로 (방향)", detail: "外に出る(밖에 나가다)에서 방향을 나타내며, 반말에서는 자주 생략됩니다." },
+          { type: "단어", jp: "出たくない", kana: "でたくない", koPron: "데따꾸나이", meaning: "나가기 싫다", detail: "동사 出る(나가다) + たい(~하고 싶다)의 부정형 たくない(~하기 싫다)입니다." }
+        ],
+        tenses: {
+          past: {
+            politeJp: "昨日も寒かったので、外に出ませんでした。",
+            politeKoPron: "키노-모 사무깟따노데, 소또니 데마센데시따.",
+            casualJp: "昨日も寒すぎて、外に出なかったよ。",
+            casualKoPron: "키노-모 사무스기떼, 소또니 데나깟따요."
+          },
+          future: {
+            politeJp: "明日も寒くなりそうなので、家にいるつもりです。",
+            politeKoPron: "아시따모 사무꾸나리소-나노데, 이에니 이루 츠모리데스.",
+            casualJp: "明日も寒そうだし、家にいようかな。",
+            casualKoPron: "아시따모 사무소-다시, 이에니 이요-까나."
+          },
+          negative: {
+            politeJp: "今日はあまり寒くないので、外に出たいです。",
+            politeKoPron: "쿄-와 아마리 사무꾸나이노데, 소또니 데따이데스.",
+            casualJp: "今日はあんま寒くないから、外に出たいな。",
+            casualKoPron: "쿄-와 암마 사무꾸나이까라, 소또니 데따이나."
+          }
+        },
+        english: "It's been so cold lately that I don't want to go outside."
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      apiKey: "malmun_jp_api_key",
+      voice: "malmun_jp_voice",
+      theme: "malmun_jp_theme",
+      speed: "malmun_jp_speed",
+      history: "malmun_jp_history",
+      bookmarks: "malmun_jp_bookmarks"
+    };
+
+    const state = {
+      apiKey: localStorage.getItem(STORAGE_KEYS.apiKey) || "",
+      voice: localStorage.getItem(STORAGE_KEYS.voice) || "Kore",
+      theme: localStorage.getItem(STORAGE_KEYS.theme) || "auto",
+      speed: parseFloat(localStorage.getItem(STORAGE_KEYS.speed) || "1") || 1,
+      history: JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || "[]"),
+      bookmarks: JSON.parse(localStorage.getItem(STORAGE_KEYS.bookmarks) || "[]"),
+      current: null,
+      activeFilter: "all",
+      activeTense: "past",
+      activeHistoryTab: "bookmarks",
+      audioCache: new Map(), // cacheKey -> { url, blob }
+      activePlayBtn: null,
+      audioCtx: null,
+      activeSource: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const koreanInput = $("koreanInput");
+    const translateBtn = $("translateBtn");
+    const micBtn = $("micBtn");
+    const micIcon = $("micIcon");
+    const micText = $("micText");
+    const sampleChips = $("sampleChips");
+    const errorBox = $("errorBox");
+    const loadingBox = $("loadingBox");
+    const resultArea = $("resultArea");
+    const setupNotice = $("setupNotice");
+    const apiStatusDot = $("apiStatusDot");
+    const apiStatusText = $("apiStatusText");
+    const savedCount = $("savedCount");
+    const toastEl = $("toast");
+    const ttsPlayer = $("ttsPlayer");
+
+    // Tiny silent WAV to unlock iOS Safari audio element synchronously on tap
+    const SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+
+    function applyTheme() {
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const effective = state.theme === "auto" ? (prefersDark ? "dark" : "light") : state.theme;
+      document.documentElement.setAttribute("data-theme", effective);
+    }
+    applyTheme();
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+        if (state.theme === "auto") applyTheme();
+      });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
+    }
+
+    function updateStatusUI() {
+      const hasKey = Boolean(state.apiKey.trim());
+      apiStatusDot.classList.toggle("live", hasKey);
+      apiStatusText.textContent = hasKey
+        ? `Gemini AI 연결됨 (${state.voice})`
+        : "체험 모드 (샘플 5개)";
+      setupNotice.classList.toggle("hidden", hasKey);
+      savedCount.textContent = state.bookmarks.length;
+    }
+
+    function updateSpeedUI() {
+      document.querySelectorAll(".speed-btn").forEach((btn) => {
+        const s = parseFloat(btn.dataset.speed);
+        btn.classList.toggle("active", Math.abs(s - state.speed) < 0.01);
+      });
+      if (ttsPlayer && !ttsPlayer.paused) {
+        ttsPlayer.playbackRate = state.speed;
+      }
+      if (state.activeSource) {
+        state.activeSource.playbackRate.value = state.speed;
+      }
+    }
+
+    function renderSampleChips() {
+      sampleChips.innerHTML = "";
+      DEMO_SAMPLES.forEach((sample) => {
+        const btn = document.createElement("button");
+        btn.className = "chip";
+        btn.type = "button";
+        btn.textContent = sample.koreanInput;
+        btn.addEventListener("click", () => {
+          koreanInput.value = sample.koreanInput;
+          if (!state.apiKey.trim()) {
+            displayResult(sample, true);
+          } else {
+            runTranslation(sample.koreanInput);
+          }
+        });
+        sampleChips.appendChild(btn);
+      });
+    }
+
+    const TRANSLATION_PROMPT = (text) => `당신은 한국인을 위한 실전 일본어 회화 코치입니다.
+사용자가 입력한 한국어 문장을 아래 JSON 스키마에 맞춰 정확히 분석해 주세요.
+
+규칙:
+1. polite: 일본에서 예의 바르고 자연스럽게 쓰는 기본 존칭어(정중체, です/ます).
+2. casual: 교과서식 딱딱한 보통체가 아니라, 요즘 일본 20~30대가 친한 친구·동기 사이에서 실제로 쓰는 자연스러운 반말 구어체(タメ口). 짧은 vibeNote(1줄) 포함.
+3. koPron(한글 발음): 기계적인 1:1 음차가 아니라, 실제 원어민이 발음할 때 들리는 연음·촉음·장음(-) 느낌을 살려 한국인이 입으로 바로 따라 읽기 쉽게 표기.
+4. breakdown: 문장에 실제로 쓰인 핵심 표현을 "단어", "조사", "형용사" 3가지 type 중 하나로 분류해 4~6개 설명(형용사가 문장에 있으면 반드시 포함, 없으면 핵심 부사/표현 위주).
+5. tenses: 원문 의미를 바탕으로 자연스러운 과거(past), 미래·예정(future), 부정문(negative)을 각각 정중체(politeJp, politeKoPron)와 친한 반말(casualJp, casualKoPron)로 제시.
+6. english: 원문에 가장 자연스러운 영어 번역 문장 1개만 간결하게 제시(설명 금지).
+7. 반드시 순수 JSON 객체만 출력하세요.
+
+입력 한국어: "${text}"
+
+JSON 스키마:
+{
+  "koreanInput": "입력 원문",
+  "polite": { "jp": "일본어", "kana": "히라가나 읽기", "koPron": "한글 발음" },
+  "casual": { "jp": "일본어 반말", "kana": "히라가나 읽기", "koPron": "한글 발음", "vibeNote": "뉘앙스 1줄 설명" },
+  "breakdown": [
+    { "type": "단어|조사|형용사", "jp": "일본어 표현", "kana": "읽기", "koPron": "한글 발음", "meaning": "한국어 뜻", "detail": "쉽고 실용적인 1~2문장 설명" }
+  ],
+  "tenses": {
+    "past": { "politeJp": "", "politeKoPron": "", "casualJp": "", "casualKoPron": "" },
+    "future": { "politeJp": "", "politeKoPron": "", "casualJp": "", "casualKoPron": "" },
+    "negative": { "politeJp": "", "politeKoPron": "", "casualJp": "", "casualKoPron": "" }
+  },
+  "english": "Natural English translation only"
+}`;
+
+    async function fetchGeminiTranslation(koreanText) {
+      const models = ["gemini-2.5-flash", "gemini-flash-latest"];
+      let lastError = null;
+
+      for (const model of models) {
+        try {
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "x-goog-api-key": state.apiKey.trim()
+              },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: TRANSLATION_PROMPT(koreanText) }] }],
+                generationConfig: {
+                  responseMimeType: "application/json",
+                  temperature: 0.4
+                }
+              })
+            }
+          );
+
+          if (!res.ok) {
+            const errJson = await res.json().catch(() => ({}));
+            const msg = errJson?.error?.message || `HTTP ${res.status}`;
+            if (res.status === 404) {
+              lastError = new Error(msg);
+              continue;
+            }
+            throw new Error(msg);
+          }
+
+          const data = await res.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+          const parsed = JSON.parse(cleaned);
+          parsed.koreanInput = parsed.koreanInput || koreanText;
+          return parsed;
+        } catch (err) {
+          lastError = err;
+          if (!String(err.message).includes("404")) break;
+        }
+      }
+      throw lastError || new Error("번역 요청에 실패했습니다.");
+    }
+
+    async function runTranslation(textOverride) {
+      const text = (textOverride ?? koreanInput.value).trim();
+      if (!text) {
+        showToast("번역할 한국어를 입력해 주세요!");
+        koreanInput.focus();
+        return;
+      }
+
+      errorBox.classList.add("hidden");
+
+      if (!state.apiKey.trim()) {
+        const match = DEMO_SAMPLES.find(
+          (s) => s.koreanInput === text || s.koreanInput.includes(text) || text.includes(s.koreanInput)
+        );
+        if (match) {
+          displayResult(match, true);
+          return;
+        }
+        errorBox.innerHTML =
+          `현재 <strong>체험 모드</strong>입니다. 위 샘플 문장 5개는 바로 눌러서 테스트할 수 있고, 직접 입력한 문장을 실시간 번역하려면 오른쪽 위 <strong>⚙️ 설정</strong>에서 무료 Gemini API 키를 한 번만 입력해 주세요!`;
+        errorBox.classList.remove("hidden");
+        return;
+      }
+
+      translateBtn.disabled = true;
+      loadingBox.classList.remove("hidden");
+      resultArea.classList.add("hidden");
+
+      try {
+        const result = await fetchGeminiTranslation(text);
+        displayResult(result, false);
+      } catch (err) {
+        const msg = String(err.message || err);
+        let friendly = `번역 중 오류가 발생했어요: ${escapeHtml(msg)}`;
+        if (msg.includes("API_KEY_INVALID") || msg.includes("401") || msg.includes("403")) {
+          friendly = "Gemini API 키가 올바르지 않거나 권한이 없습니다. ⚙️ 설정에서 키를 다시 확인해 주세요.";
+        } else if (msg.includes("Failed to fetch")) {
+          friendly = "네트워크 연결에 실패했습니다. 인터넷 상태를 확인해 주세요.";
+        }
+        errorBox.innerHTML = friendly;
+        errorBox.classList.remove("hidden");
+      } finally {
+        translateBtn.disabled = false;
+        loadingBox.classList.add("hidden");
+      }
+    }
+
+    function displayResult(data, isDemo) {
+      stopAudio();
+      state.current = data;
+      state.activeFilter = "all";
+      state.activeTense = "past";
+
+      $("politeJp").textContent = data.polite?.jp || "";
+      $("politeKana").textContent = data.polite?.kana || "";
+      $("politeKoPron").textContent = data.polite?.koPron || "";
+
+      $("casualJp").textContent = data.casual?.jp || "";
+      $("casualKana").textContent = data.casual?.kana || "";
+      $("casualKoPron").textContent = data.casual?.koPron || "";
+      $("casualVibe").textContent = data.casual?.vibeNote ? `💡 ${data.casual.vibeNote}` : "";
+
+      $("englishText").textContent = data.english || "";
+
+      renderBreakdown();
+      renderTense();
+      updateFavButton();
+
+      resultArea.classList.remove("hidden");
+
+      if (!isDemo) {
+        saveToHistory(data);
+      }
+    }
+
+    function renderBreakdown() {
+      const list = $("breakdownList");
+      const items = state.current?.breakdown || [];
+      const filtered =
+        state.activeFilter === "all"
+          ? items
+          : items.filter((item) => item.type === state.activeFilter);
+
+      document.querySelectorAll("#breakdownTabs .tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === state.activeFilter);
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty-state" style="padding:14px;">이 문장에는 '${escapeHtml(state.activeFilter)}' 항목이 따로 없어요.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered
+        .map((item) => {
+          const cls =
+            item.type === "조사" ? "particle" : item.type === "형용사" ? "adj" : "word";
+          return `
+            <div class="bd-item">
+              <div class="bd-top">
+                <span class="pos-tag ${cls}">${escapeHtml(item.type || "단어")}</span>
+                <span class="bd-jp">${escapeHtml(item.jp || "")}</span>
+                <span class="bd-reading">${escapeHtml(item.kana || "")} · ${escapeHtml(item.koPron || "")}</span>
+              </div>
+              <div class="bd-meaning">${escapeHtml(item.meaning || "")}</div>
+              <p class="bd-detail">${escapeHtml(item.detail || "")}</p>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderTense() {
+      const box = $("tenseContent");
+      const t = state.current?.tenses?.[state.activeTense];
+
+      document.querySelectorAll("#tenseTabs .tense-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tense === state.activeTense);
+      });
+
+      if (!t) {
+        box.innerHTML = `<div class="empty-state">변형 정보가 없습니다.</div>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="tense-row">
+          <div class="tense-row-head">
+            <span class="pill polite" style="font-size:11px; padding:3px 8px;">정중체</span>
+            <button class="play-btn compact" data-tense-play="polite" type="button">🔊 듣기</button>
+          </div>
+          <p class="tense-jp">${escapeHtml(t.politeJp || "")}</p>
+          <p class="tense-pron">${escapeHtml(t.politeKoPron || "")}</p>
+        </div>
+        <div class="tense-row">
+          <div class="tense-row-head">
+            <span class="pill casual" style="font-size:11px; padding:3px 8px;">친한 반말</span>
+            <button class="play-btn casual compact" data-tense-play="casual" type="button">🔊 듣기</button>
+          </div>
+          <p class="tense-jp">${escapeHtml(t.casualJp || "")}</p>
+          <p class="tense-pron">${escapeHtml(t.casualKoPron || "")}</p>
+        </div>
+      `;
+
+      box.querySelectorAll("[data-tense-play]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const kind = btn.dataset.tensePlay;
+          const text = kind === "polite" ? t.politeJp : t.casualJp;
+          playSpeech(text, kind === "polite" ? "ja-polite" : "ja-casual", btn);
+        });
+      });
+    }
+
+    // ===================== iOS-Safe Gemini AI TTS =====================
+    function unlockMobileAudio() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          if (!state.audioCtx) state.audioCtx = new AudioCtx();
+          if (state.audioCtx.state === "suspended") state.audioCtx.resume();
+        }
+      } catch {}
+      try {
+        ttsPlayer.src = SILENT_WAV;
+        const p = ttsPlayer.play();
+        if (p && p.catch) p.catch(() => {});
+      } catch {}
+    }
+
+    function pcm16ToWavBlob(pcmBytes, sampleRate = 24000, numChannels = 1) {
+      const bitsPerSample = 16;
+      const byteRate = (sampleRate * numChannels * bitsPerSample) / 8;
+      const blockAlign = (numChannels * bitsPerSample) / 8;
+      const dataSize = pcmBytes.byteLength;
+      const buffer = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(buffer);
+
+      const writeStr = (offset, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      };
+
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + dataSize, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, byteRate, true);
+      view.setUint16(32, blockAlign, true);
+      view.setUint16(34, bitsPerSample, true);
+      writeStr(36, "data");
+      view.setUint32(40, dataSize, true);
+
+      new Uint8Array(buffer, 44).set(pcmBytes);
+      return new Blob([buffer], { type: "audio/wav" });
+    }
+
+    function base64ToUint8Array(base64) {
+      const bin = atob(base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    function buildTtsPrompt(text, mode) {
+      if (mode === "ja-polite") {
+        return `Speak in natural, warm, polite conversational Tokyo Japanese (like a friendly native speaker, not robotic). Read only the exact text below aloud:\n${text}`;
+      }
+      if (mode === "ja-casual") {
+        return `Speak in relaxed, lively, natural casual Tokyo Japanese like a friendly 20-something talking to a close friend. Read only the exact text below aloud:\n${text}`;
+      }
+      return `Speak in natural, clear, conversational American English (relaxed and human, not robotic). Read only the exact text below aloud:\n${text}`;
+    }
+
+    async function synthesizeGeminiTts(text, mode) {
+      const cacheKey = `${state.voice}|${mode}|${text}`;
+      if (state.audioCache.has(cacheKey)) {
+        return state.audioCache.get(cacheKey);
+      }
+
+      const ttsModels = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"];
+      let lastError = null;
+
+      for (const model of ttsModels) {
+        try {
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "x-goog-api-key": state.apiKey.trim()
+              },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: buildTtsPrompt(text, mode) }] }],
+                generationConfig: {
+                  responseModalities: ["AUDIO"],
+                  speechConfig: {
+                    voiceConfig: {
+                      prebuiltVoiceConfig: { voiceName: state.voice }
+                    }
+                  }
+                }
+              })
+            }
+          );
+
+          if (!res.ok) {
+            const errJson = await res.json().catch(() => ({}));
+            const msg = errJson?.error?.message || `HTTP ${res.status}`;
+            lastError = new Error(msg);
+            if (res.status === 404 || res.status === 400) continue;
+            throw lastError;
+          }
+
+          const data = await res.json();
+          const parts = data?.candidates?.[0]?.content?.parts || [];
+          const audioPart = parts.find((p) => p.inlineData?.data);
+          if (!audioPart) {
+            lastError = new Error("오디오 응답이 비어 있습니다.");
+            continue;
+          }
+
+          const mime = audioPart.inlineData.mimeType || "audio/L16;codec=pcm;rate=24000";
+          const bytes = base64ToUint8Array(audioPart.inlineData.data);
+          let blob;
+          if (/wav|mpeg|mp3|ogg|webm/i.test(mime)) {
+            blob = new Blob([bytes], { type: mime });
+          } else {
+            const rateMatch = mime.match(/rate=(\d+)/i);
+            const rate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+            blob = pcm16ToWavBlob(bytes, rate, 1);
+          }
+
+          const url = URL.createObjectURL(blob);
+          const entry = { url, blob };
+          state.audioCache.set(cacheKey, entry);
+          return entry;
+        } catch (err) {
+          lastError = err;
+        }
+      }
+      throw lastError || new Error("AI 음성 생성에 실패했습니다.");
+    }
+
+    function stopAudio() {
+      try {
+        ttsPlayer.onended = null;
+        ttsPlayer.onerror = null;
+        ttsPlayer.pause();
+        ttsPlayer.currentTime = 0;
+      } catch {}
+      if (state.activeSource) {
+        try { state.activeSource.stop(); } catch {}
+        state.activeSource = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (state.activePlayBtn) {
+        resetPlayButton(state.activePlayBtn);
+        state.activePlayBtn = null;
+      }
+    }
+
+    function resetPlayButton(btn) {
+      btn.classList.remove("playing");
+      btn.disabled = false;
+      if (btn.dataset.origHtml) {
+        btn.innerHTML = btn.dataset.origHtml;
+      }
+    }
+
+    function fallbackBrowserSpeech(text, mode, btn) {
+      if (!("speechSynthesis" in window)) {
+        showToast("이 브라우저에서는 음성을 지원하지 않아요.");
+        resetPlayButton(btn);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = mode.startsWith("en") ? "en-US" : "ja-JP";
+      utter.rate = state.speed;
+      utter.onend = utter.onerror = () => {
+        if (state.activePlayBtn === btn) {
+          resetPlayButton(btn);
+          state.activePlayBtn = null;
+        }
+      };
+      btn.classList.add("playing");
+      btn.innerHTML = `<span>■</span><span>정지</span>`;
+      state.activePlayBtn = btn;
+      window.speechSynthesis.speak(utter);
+    }
+
+    async function playWithWebAudio(blob, btn) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!state.audioCtx) state.audioCtx = new AudioCtx();
+      if (state.audioCtx.state === "suspended") await state.audioCtx.resume();
+      const arrBuf = await blob.arrayBuffer();
+      const audioBuf = await state.audioCtx.decodeAudioData(arrBuf);
+      const src = state.audioCtx.createBufferSource();
+      src.buffer = audioBuf;
+      src.playbackRate.value = state.speed;
+      src.connect(state.audioCtx.destination);
+      state.activeSource = src;
+      src.onended = () => {
+        if (state.activePlayBtn === btn) {
+          resetPlayButton(btn);
+          state.activePlayBtn = null;
+          state.activeSource = null;
+        }
+      };
+      src.start(0);
+    }
+
+    async function playSpeech(text, mode, btn) {
+      if (!text) return;
+
+      if (state.activePlayBtn === btn) {
+        stopAudio();
+        return;
+      }
+      stopAudio();
+
+      if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
+
+      if (!state.apiKey.trim()) {
+        showToast("체험 모드: 기기 기본 음성으로 재생 (키 입력 시 자연스러운 AI 음성!)");
+        fallbackBrowserSpeech(text, mode, btn);
+        return;
+      }
+
+      // Unlock mobile Safari audio synchronously inside user gesture
+      unlockMobileAudio();
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner-sm"></span><span>생성중</span>`;
+      state.activePlayBtn = btn;
+
+      try {
+        const { url, blob } = await synthesizeGeminiTts(text, mode);
+        if (state.activePlayBtn !== btn) return;
+
+        btn.disabled = false;
+        btn.classList.add("playing");
+        btn.innerHTML = `<span>■</span><span>정지</span>`;
+
+        try {
+          ttsPlayer.src = url;
+          ttsPlayer.preservesPitch = true;
+          ttsPlayer.playbackRate = state.speed;
+          ttsPlayer.onended = ttsPlayer.onerror = () => {
+            if (state.activePlayBtn === btn) {
+              resetPlayButton(btn);
+              state.activePlayBtn = null;
+            }
+          };
+          await ttsPlayer.play();
+        } catch {
+          await playWithWebAudio(blob, btn);
+        }
+      } catch (err) {
+        console.warn("Gemini TTS error, falling back:", err);
+        btn.disabled = false;
+        showToast("AI 음성 연결 지연 — 기기 기본 음성으로 재생했어요");
+        fallbackBrowserSpeech(text, mode, btn);
+      }
+    }
+
+    // ===================== Voice Input (Korean STT) =====================
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let isListening = false;
+
+    if (SpeechRec) {
+      recognition = new SpeechRec();
+      recognition.lang = "ko-KR";
+      recognition.interimResults = true;
+      recognition.continuous = false;
+
+      recognition.onstart = () => {
+        isListening = true;
+        micBtn.classList.add("listening");
+        micIcon.textContent = "●";
+        micText.textContent = "듣는 중";
+      };
+
+      recognition.onresult = (e) => {
+        let transcript = "";
+        for (let i = 0; i < e.results.length; i++) {
+          transcript += e.results[i][0].transcript;
+        }
+        koreanInput.value = transcript.trim();
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        micBtn.classList.remove("listening");
+        micIcon.textContent = "🎤";
+        micText.textContent = "말하기";
+      };
+
+      recognition.onerror = (e) => {
+        isListening = false;
+        micBtn.classList.remove("listening");
+        micIcon.textContent = "🎤";
+        micText.textContent = "말하기";
+        if (e.error === "not-allowed") {
+          showToast("마이크 권한이 거부됐어요. 키보드 마이크 버튼을 쓰셔도 됩니다!");
+        } else {
+          showToast("음성 인식이 종료됐어요. 다시 눌러보세요.");
+        }
+      };
+    }
+
+    micBtn.addEventListener("click", () => {
+      if (!recognition) {
+        showToast("폰 키보드의 마이크🎤 버튼을 눌러 말해보세요!");
+        koreanInput.focus();
+        return;
+      }
+      if (isListening) {
+        recognition.stop();
+      } else {
+        try {
+          recognition.start();
+        } catch {
+          showToast("마이크를 시작할 수 없어요. 폰 키보드 마이크🎤를 사용해 보세요!");
+        }
+      }
+    });
+
+    // ===================== History & Bookmarks =====================
+    function saveToHistory(item) {
+      const entry = { ...item, savedAt: Date.now() };
+      state.history = [
+        entry,
+        ...state.history.filter((h) => h.koreanInput !== item.koreanInput)
+      ].slice(0, 40);
+      localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(state.history));
+    }
+
+    function isBookmarked(koreanText) {
+      return state.bookmarks.some((b) => b.koreanInput === koreanText);
+    }
+
+    function updateFavButton() {
+      if (!state.current) return;
+      const saved = isBookmarked(state.current.koreanInput);
+      const btn = $("favToggleBtn");
+      btn.classList.toggle("saved", saved);
+      $("favStar").textContent = saved ? "★" : "☆";
+      $("favLabel").textContent = saved ? "복습장 저장됨" : "복습장에 저장";
+      savedCount.textContent = state.bookmarks.length;
+    }
+
+    $("favToggleBtn").addEventListener("click", () => {
+      if (!state.current) return;
+      const key = state.current.koreanInput;
+      if (isBookmarked(key)) {
+        state.bookmarks = state.bookmarks.filter((b) => b.koreanInput !== key);
+        showToast("복습장에서 뺐어요.");
+      } else {
+        state.bookmarks = [{ ...state.current, savedAt: Date.now() }, ...state.bookmarks];
+        showToast("복습장에 저장했어요! ★");
+      }
+      localStorage.setItem(STORAGE_KEYS.bookmarks, JSON.stringify(state.bookmarks));
+      updateFavButton();
+    });
+
+    function renderHistoryModal() {
+      const listEl = $("historyList");
+      const items =
+        state.activeHistoryTab === "bookmarks" ? state.bookmarks : state.history;
+
+      document.querySelectorAll("[data-htab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.htab === state.activeHistoryTab);
+      });
+
+      if (!items.length) {
+        listEl.innerHTML = `<div class="empty-state">${
+          state.activeHistoryTab === "bookmarks"
+            ? "아직 복습장에 저장한 문장이 없어요.<br/>마음에 드는 표현에서 ★ 버튼을 눌러보세요!"
+            : "아직 최근 번역 기록이 없어요."
+        }</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items
+        .map(
+          (item, idx) => `
+        <div class="history-item">
+          <button class="history-main" data-load-idx="${idx}" type="button">
+            <div class="history-ko">${escapeHtml(item.koreanInput)}</div>
+            <div class="history-jp">${escapeHtml(item.polite?.jp || "")}</div>
+          </button>
+          <button class="del-btn" data-del-idx="${idx}" type="button" title="삭제">✕</button>
+        </div>
+      `
+        )
+        .join("");
+
+      listEl.querySelectorAll("[data-load-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = items[parseInt(btn.dataset.loadIdx, 10)];
+          if (item) {
+            koreanInput.value = item.koreanInput;
+            displayResult(item, true);
+            closeModal("historyModal");
+          }
+        });
+      });
+
+      listEl.querySelectorAll("[data-del-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.dataset.delIdx, 10);
+          if (state.activeHistoryTab === "bookmarks") {
+            state.bookmarks.splice(idx, 1);
+            localStorage.setItem(STORAGE_KEYS.bookmarks, JSON.stringify(state.bookmarks));
+            updateFavButton();
+          } else {
+            state.history.splice(idx, 1);
+            localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(state.history));
+          }
+          renderHistoryModal();
+        });
+      });
+    }
+
+    function openModal(id) { $(id).classList.add("open"); }
+    function closeModal(id) { $(id).classList.remove("open"); }
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach((bg) => {
+      bg.addEventListener("click", (e) => {
+        if (e.target === bg) bg.classList.remove("open");
+      });
+    });
+
+    $("openSettingsBtn").addEventListener("click", () => {
+      $("apiKeyInput").value = state.apiKey;
+      $("voiceSelect").value = state.voice;
+      $("themeSelect").value = state.theme;
+      openModal("settingsModal");
+    });
+
+    $("noticeSettingsBtn").addEventListener("click", () => {
+      $("apiKeyInput").value = state.apiKey;
+      $("voiceSelect").value = state.voice;
+      $("themeSelect").value = state.theme;
+      openModal("settingsModal");
+    });
+
+    $("saveSettingsBtn").addEventListener("click", () => {
+      const newKey = $("apiKeyInput").value.trim();
+      const newVoice = $("voiceSelect").value;
+      const newTheme = $("themeSelect").value;
+
+      if (newVoice !== state.voice) state.audioCache.clear();
+      state.apiKey = newKey;
+      state.voice = newVoice;
+      state.theme = newTheme;
+
+      localStorage.setItem(STORAGE_KEYS.apiKey, state.apiKey);
+      localStorage.setItem(STORAGE_KEYS.voice, state.voice);
+      localStorage.setItem(STORAGE_KEYS.theme, state.theme);
+
+      applyTheme();
+      updateStatusUI();
+      closeModal("settingsModal");
+      showToast("설정이 저장됐어요!");
+    });
+
+    $("openHistoryBtn").addEventListener("click", () => {
+      renderHistoryModal();
+      openModal("historyModal");
+    });
+
+    document.querySelectorAll("[data-htab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeHistoryTab = btn.dataset.htab;
+        renderHistoryModal();
+      });
+    });
+
+    $("exportDataBtn").addEventListener("click", () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        bookmarks: state.bookmarks,
+        history: state.history
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `malmun-jp-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      showToast("복습장 백업 파일을 저장했어요!");
+    });
+
+    $("importDataBtn").addEventListener("click", () => $("importFileInput").click());
+    $("importFileInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (Array.isArray(parsed.bookmarks)) {
+          state.bookmarks = parsed.bookmarks;
+          localStorage.setItem(STORAGE_KEYS.bookmarks, JSON.stringify(state.bookmarks));
+        }
+        if (Array.isArray(parsed.history)) {
+          state.history = parsed.history;
+          localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(state.history));
+        }
+        updateStatusUI();
+        updateFavButton();
+        showToast("백업을 불러왔어요!");
+      } catch {
+        showToast("백업 파일 형식이 올바르지 않아요.");
+      }
+      e.target.value = "";
+    });
+
+    document.querySelectorAll(".speed-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.speed = parseFloat(btn.dataset.speed);
+        localStorage.setItem(STORAGE_KEYS.speed, String(state.speed));
+        updateSpeedUI();
+      });
+    });
+
+    document.querySelectorAll("#breakdownTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeFilter = btn.dataset.filter;
+        renderBreakdown();
+      });
+    });
+
+    document.querySelectorAll("#tenseTabs .tense-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeTense = btn.dataset.tense;
+        renderTense();
+      });
+    });
+
+    $("playPoliteBtn").addEventListener("click", () => {
+      playSpeech(state.current?.polite?.jp, "ja-polite", $("playPoliteBtn"));
+    });
+    $("playCasualBtn").addEventListener("click", () => {
+      playSpeech(state.current?.casual?.jp, "ja-casual", $("playCasualBtn"));
+    });
+    $("playEnglishBtn").addEventListener("click", () => {
+      playSpeech(state.current?.english, "en", $("playEnglishBtn"));
+    });
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        if (!state.current) return;
+        const target = btn.dataset.copy === "polite" ? state.current.polite : state.current.casual;
+        const text = `${target.jp}\n(${target.koPron})`;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("클립보드에 복사했어요!");
+        } catch {
+          showToast("복사를 지원하지 않는 환경이에요.");
+        }
+      });
+    });
+
+    translateBtn.addEventListener("click", () => runTranslation());
+    koreanInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        runTranslation();
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    renderSampleChips();
+    updateStatusUI();
+    updateSpeedUI();
+    koreanInput.value = DEMO_SAMPLES[0].koreanInput;
+    displayResult(DEMO_SAMPLES[0], true);
+  </script>
+</body>
+</html>
